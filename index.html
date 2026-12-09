@@ -68,6 +68,14 @@ details .act{text-align:center;padding-bottom:16px}
 @media(max-width:650px){.verses,.three{grid-template-columns:1fr}.vol{display:none}.big span{width:62px;height:62px}.vcard p{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+.tabs{display:flex;gap:8px;justify-content:center;margin:18px 0}.tabs .mini{margin:0;padding:5px 22px;font-size:14px}
+.juz{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin-top:16px}
+.juz button{border:1px solid #cbb98d;background:#fff;color:#7b6540;border-radius:10px;padding:8px 0;font:700 15px Cairo,sans-serif;cursor:pointer}
+.juz button.on{background:var(--forest);color:var(--gold);border-color:var(--forest)}
+.big2{height:10px;max-width:520px;margin:18px auto 0}
+textarea{width:100%;max-width:520px;border:1px solid var(--line);border-radius:12px;padding:12px;font:400 16px Cairo,sans-serif;resize:vertical;background:#fff;color:inherit}
+.totop{position:fixed;bottom:18px;left:18px;width:42px;height:42px;border-radius:50%;border:0;background:var(--gold);color:#192e26;font:700 20px sans-serif;cursor:pointer;box-shadow:0 6px 16px #0003;z-index:30}
+
 .ask{font:700 26px Amiri,serif;color:#fff;margin:6px 0 0}.today{font-size:14px;color:#cfdcd4;max-width:600px;margin:10px auto 18px}
 .pbar{height:6px;border-radius:6px;background:#e8e2d5;margin:0 6px 12px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
 .rounds{display:block;font-size:12px;color:var(--muted);margin-top:8px}.rounds b{color:#9b7b3b}
@@ -77,7 +85,7 @@ details .act{text-align:center;padding-bottom:16px}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="أقسام الصفحة"><a href="#story">السيرة</a><a href="#memory">الذكرى</a><a href="#dua">الأدعية</a><a href="#bushra">بشائر</a><a href="#rajab">رجب</a><a href="#dhikr">الأذكار</a><a href="#quran">القرآن</a></nav>
+<nav class="nav" aria-label="أقسام الصفحة"><a href="#story">السيرة</a><a href="#memory">الذكرى</a><a href="#dua">الأدعية</a><a href="#bushra">بشائر</a><a href="#rajab">رجب</a><a href="#dhikr">الأذكار</a><a href="#adhkar">الصباح والمساء</a><a href="#khatma">الختمة</a><a href="#quran">القرآن</a></nav>
 <header class="hero">
  <div class="hero-inner">
   <div class="crescent" aria-hidden="true">☾</div>
@@ -86,7 +94,7 @@ details .act{text-align:center;padding-bottom:16px}
   <p class="tagline">ستبقى في قلوبنا جميعًا</p>
   <div class="ornament">✦　۞　✦</div>
   <p class="desc">اللهم ارحمه واغفر له، واجعل ما حفظه من كتابك نورًا له، وارزق أهله وأحبابه الصبر والسكينة.</p>
-  <p class="ask">ادعوا لعمار عادل الحرباوي</p><p class="today" id="today"></p>
+  <p class="ask">ادعوا لعمار عادل الحرباوي</p><p class="today" id="hijri"></p><p class="today" id="today"></p>
   <a class="btn" href="#dua">ادعُ لعمار</a><button class="btn" id="share" type="button">شارك الصفحة</button>
  </div>
 </header>
@@ -160,12 +168,29 @@ details .act{text-align:center;padding-bottom:16px}
  <button class="btn reset" id="reset" type="button">تصفير عدّادات التسبيح</button>
  <p class="small-note">العدّادات محفوظة في متصفح هذا الجهاز فقط، وليست حصيلة مشتركة بين الزوار.</p>
 </section>
+<section class="section" id="adhkar">
+ <p class="kicker">حصن المسلم</p><h2>أذكار الصباح والمساء</h2>
+ <div class="tabs"><button class="mini on" id="tm" type="button">الصباح</button><button class="mini" id="te" type="button">المساء</button></div>
+ <div id="azList"></div>
+</section>
+<section class="section memory" id="khatma">
+ <p class="kicker">ختمة جماعية</p><h2>ختمة لعمار</h2>
+ <p class="lead">اضغط على رقم الجزء بعد قراءته. عند اكتمال الثلاثين جزءًا تُسجَّل ختمة وتُهدى لعمار.</p>
+ <div class="pbar big2"><i id="kbar"></i></div>
+ <p class="total" id="ktext"></p>
+ <div class="juz" id="juz"></div>
+ <button class="btn reset" id="knew" type="button" hidden>ختمة جديدة</button>
+ <h3 style="margin:34px 0 8px;font:700 22px Amiri,serif">رسالة ودعاء لعمار</h3>
+ <textarea id="msg" rows="3" maxlength="400" placeholder="اكتب دعاءً أو كلمة لعمار…"></textarea><br>
+ <button class="mini" id="msgShare" type="button">مشاركة الرسالة</button>
+</section>
 <section class="section memory" id="quran">
  <p class="kicker">نور القرآن</p><h2>اقرأ وأهدِ ثوابه</h2>
  <p class="verse">﴿ وَقُلْ رَبِّ زِدْنِي عِلْمًا ﴾</p><p class="reference">طه: ١١٤</p>
  <div id="reads" style="margin-top:22px"></div>
 </section>
 </main>
+<button class="totop" id="totop" type="button" aria-label="للأعلى" hidden>↑</button>
 <footer>
  <div class="footer-star">✦</div>
  <p class="footer-title">ستبقى في قلوبنا جميعًا</p>
@@ -249,6 +274,27 @@ $('fs').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen()}el
 ['mousemove','touchstart','keydown'].forEach(ev=>P.addEventListener(ev,wake,{passive:true}));
 P.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key===' '){e.preventDefault();toggle()}else if(e.key==='ArrowLeft'){v.currentTime-=5}else if(e.key==='ArrowRight'){v.currentTime+=5}});
 ['contextmenu','dragstart'].forEach(ev=>P.addEventListener(ev,e=>e.preventDefault()));
+/* التاريخ الهجري */
+try{const f=(l,o)=>new Intl.DateTimeFormat(l,o).formatToParts(new Date());
+const m=f('en-u-ca-islamic-umalqura',{month:'numeric'}).find(p=>p.type==='month').value;
+const t=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(new Date());
+$('hijri').textContent='اليوم: '+t+(m==='7'?' — نحن الآن في شهر رجب، أحد الأشهر الحرم':'')}catch(e){}
+/* أذكار الصباح والمساء */
+const com=[['آية الكرسي','مرة واحدة — البقرة: ٢٥٥'],['قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ','ثلاث مرات — أبو داود والترمذي'],['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ','ثلاث مرات — أبو داود والترمذي'],['رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا','ثلاث مرات — أبو داود'],['اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ','سيد الاستغفار — مرة واحدة — البخاري'],['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','مئة مرة — مسلم']];
+const first={m:['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ','مرة واحدة — مسلم'],e:['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ','مرة واحدة — مسلم']};
+const az=k=>{$('azList').innerHTML=[first[k]].concat(com).map(a=>`<div class="hadith"><p>${a[0]}</p><span class="src">${a[1]}</span></div>`).join('');$('tm').classList.toggle('on',k==='m');$('te').classList.toggle('on',k==='e')};
+$('tm').onclick=()=>az('m');$('te').onclick=()=>az('e');az(new Date().getHours()<15?'m':'e');
+/* ختمة */
+const kg=()=>{try{const v=localStorage.getItem('ammar:juz')||'';return v.length===30?v:'0'.repeat(30)}catch(e){return '0'.repeat(30)}};
+let kj=kg();
+const kr=()=>{const n=[...kj].filter(c=>c==='1').length;$('juz').innerHTML=[...kj].map((c,i)=>`<button type="button" class="${c==='1'?'on':''}" data-j="${i}">${i+1}</button>`).join('');$('kbar').style.width=n/30*100+'%';const k=get('khatmat');$('ktext').innerHTML=n===30?'تقبّل الله ختمتك وجعلها نورًا لعمار 🤍':`قرأتَ <strong>${n}</strong> من 30 جزءًا`+(k?` — ختمات مكتملة: <strong>${k}</strong>`:'');$('knew').hidden=n<30};
+$('juz').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const i=+b.dataset.j;kj=kj.slice(0,i)+(kj[i]==='1'?'0':'1')+kj.slice(i+1);try{localStorage.setItem('ammar:juz',kj)}catch(x){}kr()});
+$('knew').onclick=()=>{put('khatmat',get('khatmat')+1);kj='0'.repeat(30);try{localStorage.setItem('ammar:juz',kj)}catch(x){}kr()};kr();
+/* رسالة لعمار */
+$('msgShare').onclick=async()=>{const t=($('msg').value.trim()||'اللهم ارحم عمارًا واغفر له')+'\n— لعمار عادل الحرباوي\n'+location.href;try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);flash($('msgShare'),'تم نسخ الرسالة')}}catch(e){}};
+/* للأعلى */
+addEventListener('scroll',()=>{$('totop').hidden=scrollY<500},{passive:true});$('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
 })();
 </script>
 </body></html>
