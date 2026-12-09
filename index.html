@@ -67,10 +67,17 @@ details .act{text-align:center;padding-bottom:16px}
 .mini.on{background:var(--forest);color:#fff;border-color:var(--forest)}
 @media(max-width:650px){.verses,.three{grid-template-columns:1fr}.vol{display:none}.big span{width:62px;height:62px}.vcard p{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.ask{font:700 26px Amiri,serif;color:#fff;margin:6px 0 0}.today{font-size:14px;color:#cfdcd4;max-width:600px;margin:10px auto 18px}
+.pbar{height:6px;border-radius:6px;background:#e8e2d5;margin:0 6px 12px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.rounds{display:block;font-size:12px;color:var(--muted);margin-top:8px}.rounds b{color:#9b7b3b}
+.contact{max-width:560px;margin:22px auto 0;padding:18px;border:1px solid #d9bd7a55;border-radius:16px}.contact p{margin:0 0 12px}
+.contact .btn+.btn{margin-inline-start:8px;background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.credit{margin:22px 0 0;font:700 16px Cairo,sans-serif;color:var(--gold)}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="أقسام الصفحة"><a href="#story">السيرة</a><a href="#memory">الذكرى</a><a href="#dua">الأدعية</a><a href="#bushra">بشائر</a><a href="#dhikr">الأذكار</a><a href="#quran">القرآن</a></nav>
+<nav class="nav" aria-label="أقسام الصفحة"><a href="#story">السيرة</a><a href="#memory">الذكرى</a><a href="#dua">الأدعية</a><a href="#bushra">بشائر</a><a href="#rajab">رجب</a><a href="#dhikr">الأذكار</a><a href="#quran">القرآن</a></nav>
 <header class="hero">
  <div class="hero-inner">
   <div class="crescent" aria-hidden="true">☾</div>
@@ -79,6 +86,7 @@ details .act{text-align:center;padding-bottom:16px}
   <p class="tagline">ستبقى في قلوبنا جميعًا</p>
   <div class="ornament">✦　۞　✦</div>
   <p class="desc">اللهم ارحمه واغفر له، واجعل ما حفظه من كتابك نورًا له، وارزق أهله وأحبابه الصبر والسكينة.</p>
+  <p class="ask">ادعوا لعمار عادل الحرباوي</p><p class="today" id="today"></p>
   <a class="btn" href="#dua">ادعُ لعمار</a><button class="btn" id="share" type="button">شارك الصفحة</button>
  </div>
 </header>
@@ -132,9 +140,21 @@ details .act{text-align:center;padding-bottom:16px}
   <article class="vcard"><p style="font-size:22px">دعاء صالح</p><span class="src">ادعُ له في سجودك وبعد صلاتك</span></article>
  </div>
 </section>
+<section class="section memory" id="rajab">
+ <p class="kicker">من الأشهر الحرم</p><h2>شهر رجب</h2>
+ <p class="lead">رجب أحد الأشهر الحرم الأربعة التي عظّمها الله، فاجعل لعمار فيه نصيبًا من دعائك وقرآنك وصدقتك.</p>
+ <div class="vcard" style="margin-top:22px"><p style="font-size:24px">﴿ إِنَّ عِدَّةَ الشُّهُورِ عِندَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ ۚ ذَٰلِكَ الدِّينُ الْقَيِّمُ ۚ فَلَا تَظْلِمُوا فِيهِنَّ أَنفُسَكُمْ ﴾</p><p class="reference">التوبة: ٣٦</p></div>
+ <div class="hadith"><p>«السَّنَةُ اثْنَا عَشَرَ شَهْرًا، مِنْهَا أَرْبَعَةٌ حُرُمٌ: ثَلَاثَةٌ مُتَوَالِيَاتٌ: ذُو الْقَعْدَةِ وَذُو الْحِجَّةِ وَالْمُحَرَّمُ، وَرَجَبُ مُضَرَ الَّذِي بَيْنَ جُمَادَى وَشَعْبَانَ»</p><span class="src">متفق عليه</span></div>
+ <div class="three">
+  <article class="vcard"><p style="font-size:21px">حرمة معظَّمة</p><span class="src">يُعظَّم رجب بترك الظلم والمعاصي، فالذنب فيه أشد حرمة.</span></article>
+  <article class="vcard"><p style="font-size:21px">أجر أعظم</p><span class="src">قال أهل العلم: الطاعة في الأشهر الحرم أعظم قدرًا، فأكثِر من القرآن والذكر والصدقة.</span></article>
+  <article class="vcard"><p style="font-size:21px">لعمار نصيب</p><span class="src">اختم أجزاءً من القرآن، وتصدّق، واستغفر، وادعُ له في كل سجدة.</span></article>
+ </div>
+ <p class="small-note">تنبيه: لا يصح حديث بتخصيص رجب بصلاة أو صيام معيّن، فالتزم بما ثبت، وأكثِر من الصالحات عمومًا.</p>
+</section>
 <section class="section" id="dhikr">
  <p class="kicker">ذكر الله يطمئن القلوب</p><h2>التسبيح والاستغفار</h2>
- <p class="dhikr-intro">اضغط على الذكر لزيادة العدّاد، واجعل ثوابه لعمار. يمكنك تصفير العدّادات متى شئت.</p>
+ <p class="dhikr-intro">اضغط على الذكر لزيادة العدّاد؛ يصل إلى 33 ثم يعود إلى الصفر تلقائيًا ويُسجَّل دورة كاملة. اجعل ثوابه لعمار. يمكنك تصفير العدّادات متى شئت.</p>
  <div class="dhikr-grid" id="dhikrGrid"></div>
  <p class="total">المجموع على هذا الجهاز: <strong id="dTotal">0</strong></p>
  <button class="btn reset" id="reset" type="button">تصفير عدّادات التسبيح</button>
@@ -151,6 +171,8 @@ details .act{text-align:center;padding-bottom:16px}
  <p class="footer-title">ستبقى في قلوبنا جميعًا</p>
  <p>اللهم ارحم عمارًا رحمةً واسعة، واجعل ذكراه طيبة في قلوب من أحبوه.</p>
  <small>صفحة تذكارية لعمار عادل الحرباوي</small>
+ <div class="contact"><p>هل تريد موقعًا مثل هذا رحمةً ونورًا على من تحب؟ تواصل معي:</p><a class="btn" href="tel:+201500779419" dir="ltr">01500779419</a><a class="btn" href="https://wa.me/201500779419" rel="noopener">واتساب</a></div>
+ <p class="credit"><span dir="ltr">&lt;/&gt;</span> محمد رمضان الحرباوي رحمك الله يا أخي</p>
 </footer>
 <script>
 (()=>{
@@ -187,11 +209,12 @@ const had=[['«صِغَارُهُمْ دَعَامِيصُ الْجَنَّةِ�
 $('hadiths').innerHTML=had.map(h=>`<div class="hadith"><p>${h[0]}</p><span class="src">${h[1]}</span></div>`).join('');
 /* الأذكار */
 const dh=[['subhanallah','سُبْحَانَ اللَّهِ','سبّح'],['alhamdulillah','الْحَمْدُ لِلَّهِ','احمد الله'],['allahuakbar','اللَّهُ أَكْبَرُ','كبّر'],['istighfar','أَسْتَغْفِرُ اللَّهَ','استغفر'],['tahlil','لَا إِلَهَ إِلَّا اللَّهُ','هلّل'],['salawat','اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ','صلِّ على النبي'],['tasbih2','سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','سبّح بحمده'],['hawqala','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ','حوقل'],['hasbuna','حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ','حسبنا الله'],['istirja','إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ','استرجع'],['rahma','اللَّهُمَّ ارْحَمْ عَمَّارًا','ارحمه'],['maghfira','اللَّهُمَّ اغْفِرْ لِعَمَّارٍ','اغفر له']];
-$('dhikrGrid').innerHTML=dh.map(d=>`<article class="dhikr-card"><p class="dhikr-text">${d[1]}</p><strong class="dhikr-number" id="n-${d[0]}">0</strong><button class="btn" data-dhikr="${d[0]}">${d[2]}</button></article>`).join('');
+$('dhikrGrid').innerHTML=dh.map(d=>`<article class="dhikr-card"><p class="dhikr-text">${d[1]}</p><strong class="dhikr-number" id="n-${d[0]}">0</strong><div class="pbar"><i id="b-${d[0]}"></i></div><button class="btn" data-dhikr="${d[0]}">${d[2]}</button><span class="rounds">دورات كاملة (33): <b id="r-${d[0]}">0</b></span></article>`).join('');
 const tot=()=>{$('dTotal').textContent=dh.reduce((s,d)=>s+get(d[0]),0).toLocaleString('en-US')};
-const show=(id,v)=>{$('n-'+id).textContent=v.toLocaleString('en-US')};
+const show=(id,v)=>{$('n-'+id).textContent=(v%33).toLocaleString('en-US');$('r-'+id).textContent=Math.floor(v/33).toLocaleString('en-US');$('b-'+id).style.width=(v%33)/33*100+'%'};
 dh.forEach(d=>show(d[0],get(d[0])));tot();
-$('dhikrGrid').addEventListener('click',e=>{const b=e.target.closest('[data-dhikr]');if(!b)return;const id=b.dataset.dhikr,n=get(id)+1;put(id,n);show(id,n);tot();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}});
+$('dhikrGrid').addEventListener('click',e=>{const b=e.target.closest('[data-dhikr]');if(!b)return;const id=b.dataset.dhikr,n=get(id)+1;put(id,n);show(id,n);tot();try{navigator.vibrate&&navigator.vibrate(n%33===0?[40,40,40]:12)}catch(x){}});
+const dd=new Date(),day=Math.floor((dd-new Date(dd.getFullYear(),0,0))/864e5),td=duas[day%duas.length];$('today').innerHTML='دعاء اليوم: '+esc(td[1]);
 $('reset').onclick=()=>{dh.forEach(d=>{put(d[0],0);show(d[0],0)});tot()};
 /* القرآن */
 const rd=[['read-fatiha','سورة الفاتحة','بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ'],
